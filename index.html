@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+ <meta name="theme-color" content="#0e1824">
+ <meta name="robots" content="noindex,nofollow">
+ <title>Semáforo de Palas · Explorador y Laboratorio</title>
+ <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+ <a href="#explorador" class="brand" aria-label="Semáforo de Palas, inicio"><span class="brand-signal"><i></i><i></i><i></i></span><span><strong>SEMÁFORO<span class="brand-divider"> / </span>DE PALAS</strong><small>Confiabilidad minera</small></span></a>
+ <nav class="main-nav" aria-label="Módulos">
+  <button data-tab="explorador" class="nav-btn active" type="button">Explorador 3D</button>
+  <button data-tab="dashboard" class="nav-btn" type="button">Dashboard</button>
+  <button data-tab="laboratorio" class="nav-btn" type="button">Laboratorio <span class="nav-tag">SIM</span></button>
+ </nav>
+ <span class="private-label" title="Archivo de evaluación local; no autorizado para publicación automática"><span></span> Prototipo privado</span>
+</header>
+<main class="container">
+ <section id="view-explorador" class="page-panel">
+  <div class="page-heading">
+   <div><div class="heading-kicker"><span></span> MODO PROFESIONAL · REGISTRO DE MEDICIONES</div><h1>Explorador de palas</h1><p>Selecciona un equipo y un componente para analizar sus mediciones de vibración.</p></div>
+   <div class="heading-note"><span class="band-icon">RMS</span><div><strong>10–1.000 Hz</strong><small>Velocidad · mm/s</small></div></div>
+  </div>
+  <div class="fleet-title"><h2>Flota de inspección</h2><span id="fleet-count"></span></div>
+  <div id="fleet" class="fleet-grid" aria-label="Seleccionar pala"></div>
+  <div class="workspace">
+   <aside class="components panel">
+    <div class="panel-head"><div><h2>Componentes</h2><p id="component-caption">Blowers</p></div><span class="counter" id="listCount">11</span></div>
+    <div class="filter-group" aria-label="Filtrar por estado">
+     <button class="filter selected" data-filter="all" type="button">Todos</button>
+     <button class="filter" data-filter="red" type="button" title="Cambio"><i class="dot red"></i></button>
+     <button class="filter" data-filter="yellow" type="button" title="Observación"><i class="dot yellow"></i></button>
+     <button class="filter" data-filter="green" type="button" title="Bueno"><i class="dot green"></i></button>
+     <button class="filter" data-filter="gray" type="button" title="Sin evaluar"><i class="dot gray"></i></button>
+    </div>
+    <div id="component-list" class="component-list"></div>
+    <div class="panel-foot"><span class="tiny-dot"></span> Orden por sistema. Estado según mayor RMS válido.</div>
+   </aside>
+   <section class="viewer-panel panel">
+    <div class="viewer-head"><div><h2>Bucyrus 495HR<span class="model-variant"> · modelo referencial</span></h2><p id="viewer-caption">Vista exterior · marcadores de navegación aproximados</p></div><button class="text-button" id="view-reset" type="button" title="Restablecer vista">Restablecer</button></div>
+    <div class="viewer-stage" id="viewer-stage">
+     <div class="viewer-grid" aria-hidden="true"></div>
+     <div class="model-fallback" id="model-fallback"><img src="assets/pala-preview.png" alt="Pala 495HR con paneles naranja industrial, render de referencia"><p id="viewer-status" aria-live="polite">Cargando modelo 3D…</p></div>
+     <canvas id="model-canvas" tabindex="0" aria-label="Pala 3D interactiva. Arrastra para rotar; rueda o botones para acercar; flechas para rotar."></canvas>
+     <div class="marker-layer" id="marker-layer"></div>
+     <div class="scene-badge"><i class="dot gray"></i><span id="scene-badge-text">Modelo de referencia</span></div>
+     <div class="viewer-controls">
+      <button id="rotate-left" type="button" title="Girar a la izquierda" aria-label="Girar a la izquierda">↶</button>
+      <button id="rotate-right" type="button" title="Girar a la derecha" aria-label="Girar a la derecha">↷</button>
+      <button id="zoom-in" type="button" title="Acercar" aria-label="Acercar">+</button>
+      <button id="zoom-out" type="button" title="Alejar" aria-label="Alejar">−</button>
+      <button id="focus-model" type="button" title="Enfocar zona seleccionada" aria-label="Enfocar zona seleccionada">◎</button>
+     </div>
+     <div id="model-loader" class="model-loader" hidden><label class="btn secondary" for="model-file">Abrir GLB local</label><input id="model-file" type="file" accept=".glb" hidden><small>Selecciona el archivo assets/pala-495hr.glb.</small></div>
+    </div>
+    <div class="viewer-bottom"><div class="toggle-row"><label class="toggle"><input type="checkbox" id="markers-toggle" checked><span></span> Marcadores</label><label class="toggle"><input type="checkbox" id="interior-toggle"><span></span> Ocultar paneles</label></div><span class="gesture-note">Arrastra · pellizca · selecciona</span></div>
+    <div id="zone-note" class="viewer-warning">Los marcadores navegan a grupos de medición; no son posiciones físicas verificadas.</div>
+   </section>
+   <aside class="details panel" id="details" aria-live="polite"></aside>
+  </div>
+  <section class="panel compare-panel">
+   <div class="panel-head"><div><h2>Comparación PAB10 / PAB11</h2><p>Máximo de los tres ejes; solo pares por denominación comparable.</p></div><span class="subtle-tag">Registros históricos de medición</span></div>
+   <div id="comparison-table" class="table-wrap"></div>
+   <div class="panel-foot">No se homologan las tres admisiones; la configuración y las condiciones de medición deben confirmarse. Fecha PAB11 no disponible.</div>
+  </section>
+  <div class="bottom-notes"><span>Manual de referencia: Bucyrus 495HR, 10744_SP (marzo 2009). Bloques de navegación referenciales; no sustituye documentación OEM.</span><span>Prototipo privado · No apto para decidir intervenciones en terreno.</span></div>
+ </section>
+ <section id="view-dashboard" class="page-panel" hidden>
+  <div class="page-heading"><div><div class="heading-kicker"><span></span> PRIORIDAD HISTÓRICA · MNP / DO</div><h1>Dashboard de confiabilidad</h1><p>Versión independiente V6.3 conservada íntegramente. Los códigos históricos son anonimizados y no se vincularon a PAB10/PAB11.</p></div><a class="btn secondary" href="dashboard.html" target="_blank" rel="noopener">Abrir dashboard</a></div>
+  <div class="panel dashboard-shell"><iframe id="dashboard-frame" title="Dashboard de detenciones y confiabilidad original" src="dashboard.html" loading="lazy"></iframe></div>
+ </section>
+ <section id="view-laboratorio" class="page-panel" hidden>
+  <div class="page-heading"><div><div class="heading-kicker sim"><span></span> MODO ENTRENAMIENTO · SEÑAL SINTÉTICA</div><h1>Laboratorio de vibraciones</h1><p>Adquiere tres ejes, analiza su espectro y fundamenta una hipótesis. Los escenarios no pertenecen a PAB10 o PAB11.</p></div><div class="score-card"><span>Experiencia</span><strong id="total-score">0 pts</strong></div></div>
+  <div class="lab-grid">
+   <aside class="panel mission-panel">
+    <div class="panel-head"><div><h2>Seleccionar misión</h2><p>Casos de entrenamiento reproducibles.</p></div></div>
+    <div id="mission-list" class="mission-list"></div>
+    <div class="panel-head"><div><h2>Preparar adquisición</h2><p>Punto virtual · carcasa del blower</p></div></div>
+    <div class="lab-setup">
+     <label for="lab-equipment">Pala de práctica</label><select id="lab-equipment"><option value="SIM-01">SIM-01</option><option value="SIM-02">SIM-02</option><option value="SIM-03">SIM-03</option></select>
+     <label for="lab-component">Componente del escenario</label><select id="lab-component" aria-label="Componente de la misión"></select>
+     <label>Dirección del sensor</label><div class="axis-select" id="axis-select"><button type="button" data-axis="V" class="selected">V</button><button type="button" data-axis="H">H</button><button type="button" data-axis="A">A</button></div>
+     <button type="button" id="acquire" class="btn primary full">Adquirir señal simulada</button>
+     <button type="button" id="reset-mission" class="btn secondary full">Reiniciar adquisición</button>
+    </div>
+    <div class="panel-foot">El escenario asigna RPM y firmas sintéticas. No se han inferido espectros desde los valores históricos.</div>
+   </aside>
+   <div class="lab-main">
+    <section class="panel instrument">
+     <div class="panel-head instrument-head"><div><h2>Analizador virtual FFT</h2><p>Velocidad de vibración simulada · mm/s</p></div><div class="simulation-badge">SIMULACIÓN</div></div>
+     <div class="instrument-status"><div><span>RPM</span><strong id="sim-rpm">—</strong></div><div><span>Frecuencia 1X</span><strong id="sim-1x">—</strong></div><div><span>RMS 10–1.000 Hz</span><strong id="sim-rms">—</strong></div><div><span>Estado</span><strong id="sim-status">Sin evaluar</strong></div></div>
+     <div class="instrument-screen">
+      <div class="plot-toolbar"><div class="segmented"><button type="button" id="view-fft" class="selected">FFT</button><button type="button" id="view-wave">Forma de onda</button></div><label>Rango <select id="plot-range"><option value="200">0–200 Hz</option><option value="500">0–500 Hz</option><option value="1000">0–1.000 Hz</option></select></label></div>
+      <div class="plot-wrap"><canvas id="signal-canvas" tabindex="0" aria-label="Gráfico interactivo de señal simulada. Usa flechas para mover el cursor."></canvas><div class="plot-empty" id="plot-empty">Adquiere una señal para visualizar el espectro.</div></div>
+      <div class="cursor-readout" id="cursor-readout">Cursor: —</div>
+     </div>
+     <div class="axis-results" id="axis-results"></div>
+     <div class="panel-foot">Muestreo sintético: 2.048 Hz · 4.096 muestras · Δf 0,5 Hz · RMS de amplitudes espectrales entre 10 y 1.000 Hz.</div>
+    </section>
+    <section class="panel answer-panel" id="answer-panel"><div class="panel-head"><div><h2>Informe de diagnóstico</h2><p>Completa las tres direcciones y justifica tu decisión.</p></div><span id="lab-progress">0/3 ejes</span></div><div id="answer-content"></div></section>
+   </div>
+  </div>
+ </section>
+</main>
+<footer class="app-footer"><span>SEMÁFORO DE PALAS</span><span>Explorador 3D + Laboratorio · MVP privado</span></footer>
+<script src="js/data.js" defer></script>
+<script src="js/viewer.js" defer></script>
+<script src="js/sim.js" defer></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>
