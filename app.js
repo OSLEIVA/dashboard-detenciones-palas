@@ -66,7 +66,7 @@ function loadViewer(){
     onError:modelError
   });
    if(location.protocol==="file:")modelError("Para activar el 3D, abre el archivo GLB local o inicia un servidor HTTP.");
-   else viewer.load("assets/pala-495hr.glb").catch(err=>modelError("No se pudo cargar el modelo 3D: "+err.message));
+   else viewer.load("pala-495hr.glb").catch(err=>modelError("No se pudo cargar el modelo 3D: "+err.message));
   }catch(err){modelError(err.message);$("model-loader").hidden=true;}
 }
 $("fleet").addEventListener("click",ev=>{const b=ev.target.closest("[data-equipment]");if(b)setEquipment(b.dataset.equipment);});
