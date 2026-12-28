@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+ <meta name="theme-color" content="#0e1824">
+ <meta name="robots" content="noindex,nofollow">
+ <title>Semáforo de Palas V7.0 · Explorador y Laboratorio</title>
+ <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+ <a href="#explorador" class="brand" aria-label="Semáforo de Palas, inicio"><span class="brand-signal"><i></i><i></i><i></i></span><span><strong>SEMÁFORO<span class="brand-divider"> / </span>DE PALAS</strong><small>Confiabilidad minera</small></span></a>
+ <nav class="main-nav" aria-label="Módulos">
+  <button data-tab="explorador" class="nav-btn active" type="button">Explorador 3D</button>
+  <button data-tab="dashboard" class="nav-btn" type="button">Dashboard</button>
+  <button data-tab="laboratorio" class="nav-btn" type="button">Laboratorio <span class="nav-tag">SIM</span></button>
+ </nav>
+ <span class="private-label" title="Todos los datos son sintéticos; solo entrenamiento"><span></span> Datos simulados</span>
+</header>
+<main class="container">
+ <section id="view-explorador" class="page-panel">
+  <div class="page-heading">
+   <div><div class="heading-kicker"><span></span> MODO PROFESIONAL · DEMOSTRACIÓN</div><h1>Explorador de palas</h1><p>Selecciona un equipo y un componente para analizar sus mediciones sintéticas de vibración.</p></div>
+   <div class="heading-note"><span class="band-icon">RMS</span><div><strong>10–1.000 Hz</strong><small>Velocidad · mm/s</small></div></div>
+  </div>
+  <div class="fleet-title"><h2>Flota de inspección</h2><span id="fleet-count"></span></div>
+  <div id="fleet" class="fleet-grid" aria-label="Seleccionar pala"></div>
+  <div class="workspace">
+   <aside class="components panel">
+    <div class="panel-head"><div><h2>Componentes</h2><p id="component-caption">Blowers</p></div><span class="counter" id="listCount">17</span></div>
+    <div class="filter-group" aria-label="Filtrar por estado">
+     <button class="filter selected" data-filter="all" type="button">Todos</button>
+     <button class="filter" data-filter="red" type="button" title="Cambio"><i class="dot red"></i></button>
+     <button class="filter" data-filter="yellow" type="button" title="Observación"><i class="dot yellow"></i></button>
+     <button class="filter" data-filter="green" type="button" title="Bueno"><i class="dot green"></i></button>
+     <button class="filter" data-filter="gray" type="button" title="Sin evaluar"><i class="dot gray"></i></button>
+    </div>
+    <div id="component-list" class="component-list"></div>
+    <div class="panel-foot"><span class="tiny-dot"></span> Orden por sistema. Estado según mayor RMS válido.</div>
+   </aside>
+   <section class="viewer-panel panel">
+    <div class="viewer-head"><div><h2>Pala eléctrica<span class="model-variant"> · modelo referencial</span></h2><p id="viewer-caption">Vista exterior · marcadores de navegación aproximados</p></div><div class="viewer-head-actions"><button class="text-button" id="view-full" type="button" aria-label="Pantalla completa">Pantalla completa</button><button class="text-button" id="view-reset" type="button" title="Restablecer vista">Restablecer</button></div></div>
+    <div class="viewer-stage" id="viewer-stage">
+     <div class="viewer-grid" aria-hidden="true"></div>
+     <div class="model-fallback" id="model-fallback"><img src="pala-preview.png" alt="Pala eléctrica referencial sin marcas"><p id="viewer-status" aria-live="polite">Cargando modelo 3D…</p></div>
+     <canvas id="model-canvas" tabindex="0" aria-label="Pala 3D interactiva. Arrastra para rotar; rueda o botones para acercar; flechas para rotar."></canvas>
+     <div class="marker-layer" id="marker-layer"></div>
+     <div class="scene-badge"><i class="dot gray"></i><span id="scene-badge-text">Modelo de referencia</span></div>
+     <div class="viewer-controls">
+      <button id="rotate-left" type="button" title="Girar a la izquierda" aria-label="Girar a la izquierda">↶</button>
+      <button id="rotate-right" type="button" title="Girar a la derecha" aria-label="Girar a la derecha">↷</button>
+      <button id="zoom-in" type="button" title="Acercar" aria-label="Acercar">+</button>
+      <button id="zoom-out" type="button" title="Alejar" aria-label="Alejar">−</button>
+      <button id="focus-model" type="button" title="Enfocar zona seleccionada" aria-label="Enfocar zona seleccionada">◎</button>
+     </div>
+     <div id="model-loader" class="model-loader" hidden><label class="btn secondary" for="model-file">Abrir GLB local</label><input id="model-file" type="file" accept=".glb" hidden><small>Abre un GLB optimizado autorizado (solo local).</small></div>
+    </div>
+    <div class="viewer-bottom"><div class="toggle-row"><label class="toggle"><input type="checkbox" id="markers-toggle" checked><span></span> Marcadores</label><label class="toggle"><input type="checkbox" id="interior-toggle"><span></span> Ocultar paneles</label></div><span class="gesture-note">Arrastra · pellizca · Mayús + arrastre para desplazar</span></div>
+    <div id="zone-note" class="viewer-warning">Los marcadores navegan a grupos de medición; no son posiciones físicas verificadas.</div>
+   </section>
+   <aside class="details panel" id="details" aria-live="polite"></aside>
+  </div>
+  <section class="panel compare-panel">
+   <div class="panel-head"><div><h2>Comparación entre palas simuladas</h2><p>Máximo de los tres ejes; solo pares por denominación comparable.</p></div><label class="comparison-choice">Comparar con <select id="compare-equipment" aria-label="Pala a comparar"></select></label></div>
+   <div id="comparison-table" class="table-wrap"></div>
+   <div class="panel-foot">Las admisiones se excluyen de la comparación directa; la equivalencia física requiere verificación. Día relativo 77.</div>
+  </section>
+  <div class="bottom-notes"><span>Geometría referencial autorizada, materiales neutros sin marcas. Los puntos aproximados no sustituyen documentación OEM.</span><span>Datos simulados · No apto para decidir intervenciones en terreno.</span></div>
+ </section>
+ <section id="view-dashboard" class="page-panel" hidden>
+  <div class="page-heading"><div><div class="heading-kicker"><span></span> PRIORIDAD HISTÓRICA · MNP / DO</div><h1>Dashboard de confiabilidad</h1><p>Método de priorización V6.3 conservado. Historial ficticio e independiente de las señales del Explorador.</p></div><a class="btn secondary" href="dashboard.html" target="_blank" rel="noopener">Abrir dashboard</a></div>
+  <div class="panel dashboard-shell"><iframe id="dashboard-frame" title="Dashboard de detenciones simuladas" src="dashboard.html" loading="lazy"></iframe></div>
+ </section>
+ <section id="view-laboratorio" class="page-panel" hidden>
+  <div class="page-heading"><div><div class="heading-kicker sim"><span></span> ENTRENAMIENTO · SEÑALES SINTÉTICAS</div><h1>Laboratorio de vibraciones</h1><p>Estudia las señales de 26 casos reproducibles. Ninguna señal proviene de maquinaria real.</p></div>
+  <div class="simulation-badge">V7.0 · SIMULACIÓN</div></div>
+  <div class="lab-grid">
+   <aside class="panel mission-panel">
+    <div class="panel-head"><div><h2>Biblioteca de casos</h2><p>Escoge modo y componente.</p></div></div>
+    <div class="lab-setup">
+     <label>Modalidad</label><div class="segmented mode-switch" id="mode-select"><button type="button" data-mode="learn" class="selected">Aprendizaje</button><button type="button" data-mode="challenge">Desafío</button></div>
+     <label for="case-group">Componente</label><select id="case-group"></select>
+     <label for="case-level">Dificultad</label><select id="case-level"><option value="all">Todas</option><option>Inicial</option><option>Intermedio</option><option>Avanzado</option></select>
+     <label for="lab-equipment">Pala de práctica</label><select id="lab-equipment"></select>
+     <label for="lab-component">Caso disponible</label><select id="lab-component"></select>
+     <div id="case-count" class="muted"></div>
+     <button type="button" id="next-case" class="btn primary full">Siguiente caso</button>
+    </div>
+    <div class="panel-foot">Casos independientes de datos históricos de detenciones. En desafío, el diagnóstico se revela solo a solicitud.</div>
+   </aside>
+   <div class="lab-main">
+    <section class="panel instrument">
+     <div class="panel-head instrument-head"><div><h2 id="case-heading">Analizador virtual</h2><p id="case-subtitle"></p></div><span class="simulation-badge" id="case-difficulty"></span></div>
+     <div class="instrument-status"><div><span>RPM</span><strong id="sim-rpm">—</strong></div><div><span>Frecuencia 1×</span><strong id="sim-1x">—</strong></div><div><span>Velocidad 10–1.000 Hz</span><strong id="sim-rms">—</strong></div><div><span>Aceleración total</span><strong id="sim-acc">—</strong></div><div><span>Carga ficticia</span><strong id="sim-load">—</strong></div><div><span>Indicador didáctico</span><strong id="sim-status">—</strong></div></div>
+     <div class="lab-timeline"><label for="day-select">Medición · <strong id="day-label"></strong></label><input type="range" id="day-select" min="0" max="11" step="1" value="11"><div class="timeline-labels"><span>Día 0</span><span>Día 77</span></div>
+     <div class="segmented" id="axis-select"><button type="button" data-axis="V" class="selected">Vertical (V)</button><button type="button" data-axis="H">Horizontal (H)</button><button type="button" data-axis="A">Axial (A)</button></div></div>
+     <div class="axis-results" id="axis-results"></div>
+     <div class="instrument-screen"><div class="plot-toolbar"><div class="segmented chart-tabs" id="plot-tabs"><button type="button" data-plot="fft" class="selected">FFT velocidad</button><button type="button" data-plot="acc">FFT aceleración</button><button type="button" data-plot="wave">Onda</button><button type="button" data-plot="env">Envolvente</button></div>
+     <label>Rango <select id="plot-range"></select></label><label>Unidad <select id="frequency-unit"><option value="hz">Hz</option><option value="cpm">CPM</option><option value="order">Órdenes</option></select></label></div>
+     <div class="compare-controls"><label class="toggle"><input type="checkbox" id="baseline-toggle"><span></span> Comparar mediciones</label><label for="baseline-day">Día de referencia</label><select id="baseline-day"></select></div>
+     <div id="trace-legend" class="trace-legend"><span>Actual</span></div><div class="plot-wrap"><canvas id="signal-canvas" tabindex="0" aria-label="Espectro o forma de onda interactiva. Usa flechas para mover el cursor."></canvas></div>
+     <div class="cursor-readout" id="cursor-readout" aria-live="polite"></div><div class="peak-picker" id="peak-picker"></div></div>
+     <div class="panel-head"><div><h2>Tendencia V/H/A</h2><p>Velocidad de banda RMS, mm/s · 12 mediciones relativas.</p></div></div><div class="trend-legend"><span class="legend-v">V</span><span class="legend-h">H</span><span class="legend-a">A</span></div><div class="trend-wrap"><canvas id="trend-canvas" tabindex="0" aria-label="Tendencia de velocidad por eje. Selecciona una medición con el cursor o flechas."></canvas></div>
+     <div id="trend-caption" class="panel-foot"></div>
+     <div class="panel-foot">Muestreo: 8.192 Hz · 8.192 muestras · 1 s · Δf = 1 Hz · FFT unilateral RMS con ventana rectangular. Onda: valores instantáneos (pico). Aceleración en g (1 g = 9,80665 m/s²); envolvente: banda 1.500–3.500 Hz de aceleración, magnitud de señal analítica sin media. La resolución y fuga espectral limitan la identificación de picos.</div>
+    </section>
+    <section class="panel diagnosis-panel"><div class="panel-head"><div><h2>Interpretación técnica</h2><p>Hipótesis, evidencia, alternativas y verificación.</p></div></div><div class="diagnosis-actions"><button class="btn secondary" id="show-hint" type="button">Ver pista</button><button class="btn primary" id="reveal-diagnosis" type="button">Revelar diagnóstico</button></div><div class="diagnosis-content" id="diagnosis-content" aria-live="polite"></div></section>
+    <details class="panel technical-panel"><summary>Parámetros ficticios y fundamento técnico</summary><div id="technical-content"></div></details>
+   </div>
+  </div>
+ </section>
+</main>
+<footer class="app-footer"><span>SEMÁFORO DE PALAS</span><span>V7.0 · Demostración educativa · Sin datos de faena</span></footer>
+<script src="cases.js" defer></script>
+<script src="vibration.js" defer></script>
+<script src="data.js" defer></script>
+<script src="viewer.js" defer></script>
+<script src="sim.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
